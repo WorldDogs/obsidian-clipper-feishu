@@ -1,6 +1,7 @@
 import Defuddle from 'defuddle/full';
 import { setElementHTML } from './dom-utils';
 import { extractFeishuContent } from './feishu-extractor';
+import { extractXArticle } from './x-article-extractor';
 
 // Parse document content for clipping. In reader mode, extracts from
 // the article's original HTML to avoid reader UI artifacts.
@@ -34,6 +35,17 @@ export async function parseForClipAsync(doc: Document) {
 	const feishuContent = await extractFeishuContent(doc);
 	if (feishuContent) return feishuContent;
 
+	const xArticle = extractXArticle(doc);
+	if (xArticle) {
+		// Defuddle still supplies the date, image and other page metadata. Its
+		// async path would ask a third-party service for a post we already have.
+		const parsed = new Defuddle(doc, { url: doc.URL }).parse();
+		return { ...parsed, ...xArticle, title: xArticle.title || parsed.title };
+	}
+	return parseWithDefuddle(doc);
+}
+
+async function parseWithDefuddle(doc: Document) {
 	const defuddle = new Defuddle(doc, { url: doc.URL });
 	let timeout: ReturnType<typeof setTimeout> | undefined;
 	try {

@@ -15,6 +15,13 @@ describe('Feishu extraction failures', () => {
 		expect(send).toHaveBeenCalledWith({ action: 'sendMessageToTab', tabId: 42, message: { action: 'getPageContent' } });
 	});
 
+	test('shows an X article error without re-injecting the content script', async () => {
+		const error = 'X 剪藏：长文正文还没有加载出来，请等页面显示正文后重试。';
+		const send = vi.spyOn(browser.runtime, 'sendMessage').mockResolvedValue({ success: false, error });
+		await expect(extractPageContent(42)).rejects.toThrow(error);
+		expect(send).toHaveBeenCalledTimes(1);
+	});
+
 	test('preserves a Feishu error if stale content-script recovery reaches the adapter', async () => {
 		const error = '飞书剪藏：请先在浏览器中打开并加载文档。';
 		const send = vi.spyOn(browser.runtime, 'sendMessage')

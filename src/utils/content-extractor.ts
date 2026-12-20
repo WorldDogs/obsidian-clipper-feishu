@@ -1,3 +1,4 @@
+import { isSiteClipError } from './clip-error';
 import { ExtractedContent } from '../types/types';
 import { createMarkdownContent } from 'defuddle/full';
 import { sanitizeFileName } from './string-utils';
@@ -105,7 +106,7 @@ export async function extractPageContent(tabId: number): Promise<ContentResponse
 	try {
 		return await sendExtractRequest(tabId);
 	} catch (firstError) {
-		if (firstError instanceof Error && firstError.message.startsWith('飞书剪藏：')) {
+		if (isSiteClipError(firstError)) {
 			throw firstError;
 		}
 		// First attempt failed — this commonly happens on Safari after an
@@ -121,7 +122,7 @@ export async function extractPageContent(tabId: number): Promise<ContentResponse
 		try {
 			return await sendExtractRequest(tabId);
 		} catch (retryError) {
-			if (retryError instanceof Error && retryError.message.startsWith('飞书剪藏：')) {
+			if (isSiteClipError(retryError)) {
 				throw retryError;
 			}
 			console.error('[Obsidian Clipper] Extraction failed after retry:', retryError);
