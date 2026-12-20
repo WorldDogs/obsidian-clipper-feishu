@@ -1,6 +1,6 @@
 # 飞书适配实现说明
 
-本项目基于 [Obsidian Web Clipper](https://github.com/obsidianmd/obsidian-clipper) 1.7.1，基线提交 `6d56d618b00bd970aa738d6a7a61edee27783e81`。来源、安装和许可证说明见 [README.md](README.md)。
+本项目基于 [Obsidian Web Clipper](https://github.com/obsidianmd/obsidian-clipper) 1.8.6，基线提交 `048e5ba`。来源、安装和许可证说明见 [README.md](README.md)。
 
 ## 提取流程
 

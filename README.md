@@ -5,8 +5,8 @@
 原版由 **Obsidian** 开发，提供网页剪藏、Markdown 转换、模板、高亮和阅读模式等功能。本仓库保留上游代码与提交历史，在此基础上增加飞书文档适配；**不是 Obsidian 官方发行版，也不是飞书官方插件**。
 
 - 上游项目：[obsidianmd/obsidian-clipper](https://github.com/obsidianmd/obsidian-clipper)
-- 开发基线：上游 1.7.1，提交 [`6d56d61`](https://github.com/obsidianmd/obsidian-clipper/commit/6d56d618b00bd970aa738d6a7a61edee27783e81)
-- 当前 Chrome 扩展版本：`1.7.1.2`
+- 开发基线：上游 1.8.6，提交 [`048e5ba`](https://github.com/obsidianmd/obsidian-clipper/commit/048e5ba)
+- 当前 Chrome 扩展版本：`1.8.6.1`
 - 浏览器显示名称：`Web Clipper — 飞书增强（本地）`
 - 原版使用文档：[Obsidian Web Clipper Help](https://help.obsidian.md/web-clipper)
 
@@ -64,7 +64,7 @@ npx tsc --noEmit --module es2020
 TZ=America/Los_Angeles npm test
 ```
 
-当前回归测试共 264 项。指定时区是为了与上游 YouTube 日期测试的固定时区预期一致，不是飞书适配的运行要求。Chrome 构建仍会出现上游已有的 bundle 体积警告。
+当前回归测试共 275 项。指定时区是为了与上游 YouTube 日期测试的固定时区预期一致，不是飞书适配的运行要求。Chrome 构建仍会出现上游已有的 bundle 体积警告。
 
 ## 隐私与权限
 
